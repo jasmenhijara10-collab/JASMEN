@@ -1,0 +1,279 @@
+:root {
+    --petal-bg: #fdf7f9;
+    --blossom-tint: #fae8ef;
+    --orchid-soft: #f3e8fa;
+    --leaf-tint: #ebf4ee;
+    --card-surface: #ffffff;
+    --ink-plum: #382231;
+    --ink-muted: #684f60;
+    --rose-accent: #c45177;
+    --rose-deep: #9e3759;
+    --orchid-accent: #7a4999;
+    --leaf-accent: #467358;
+    --petal-border: #ebd2dc;
+    --shadow-petal: 0 8px 24px rgba(56, 34, 49, 0.06);
+    --radius-card: 14px;
+    --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-plum);
+    background-color: var(--petal-bg);
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: rgba(253, 247, 249, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--petal-border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--ink-plum);
+    text-decoration: none;
+}
+
+.petal-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--blossom-tint);
+    color: var(--rose-accent);
+    font-size: 1.1rem;
+}
+
+.exercise-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.exercise-nav a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.exercise-nav a:hover,
+.exercise-nav a:focus-visible {
+    background-color: var(--blossom-tint);
+    color: var(--rose-deep);
+}
+
+.main-content {
+    padding: 36px 0 56px;
+}
+
+.intro-banner {
+    background: linear-gradient(120deg, var(--card-surface) 0%, var(--blossom-tint) 65%, var(--orchid-soft) 100%);
+    border: 1px solid var(--petal-border);
+    border-radius: var(--radius-card);
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-petal);
+}
+
+.kicker {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--leaf-accent);
+    background-color: var(--leaf-tint);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 10px;
+}
+
+.intro-banner h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    margin-bottom: 10px;
+}
+
+.intro-banner p:last-child {
+    color: var(--ink-muted);
+    max-width: 65ch;
+}
+
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.exercise-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--card-surface);
+    border: 1px solid var(--petal-border);
+    border-top: 4px solid var(--rose-accent);
+    border-radius: var(--radius-card);
+    padding: 24px;
+    box-shadow: var(--shadow-petal);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.exercise-card:nth-child(even) {
+    border-top-color: var(--orchid-accent);
+}
+
+.exercise-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--rose-accent);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ex-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    background-color: var(--blossom-tint);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.exercise-card:nth-child(even) .ex-pill {
+    color: var(--orchid-accent);
+    background-color: var(--orchid-soft);
+}
+
+.source-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--leaf-accent);
+}
+
+.exercise-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.exercise-card p {
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+}
+
+.exercise-card code {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.88em;
+    background-color: var(--petal-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.ex-link {
+    align-self: flex-start;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--card-surface);
+    background-color: var(--rose-accent);
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    transition: background-color 0.2s ease;
+}
+
+.ex-link:hover,
+.ex-link:focus-visible {
+    background-color: var(--rose-deep);
+}
+
+.site-footer {
+    background-color: var(--card-surface);
+    border-top: 1px solid var(--petal-border);
+    padding: 20px 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.site-footer a {
+    color: var(--rose-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+    .exercises-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .intro-banner {
+        padding: 22px;
+    }
+}
